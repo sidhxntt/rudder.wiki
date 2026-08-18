@@ -15,10 +15,10 @@ The documentation is deliberately candid about evidence:
 
 ## GitHub Wiki publication
 
-These documents are ready to publish as a GitHub Wiki without maintaining a
-second hand-edited copy. Follow [[Wiki-Publishing|the Wiki publishing guide]]
-to render the repository source into `Home`, named Wiki pages, and persistent
-sidebar/footer navigation.
+The published [Rudder GitHub Wiki](https://github.com/sidhxntt/rudder/wiki)
+is generated from this repository documentation. These Markdown files remain
+the source of truth; follow [[Wiki-Publishing|the Wiki publishing guide]] to
+render and push updates without maintaining a second hand-edited copy.
 
 ## Start here: no prior Rudder knowledge required
 
