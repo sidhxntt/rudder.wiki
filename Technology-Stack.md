@@ -4,7 +4,7 @@ This guide explains the technologies that make up Rudder, what each one does,
 and why the project uses it. It is written for a reader who may know what an
 application is but has not operated a deployment platform before.
 
-Rudder is not one program that runs every customer application itself. It is a
+Rudder is not one program that runs every workload itself. It is a
 **control plane**: it records what an operator wants (a project, environment,
 services, variables, domains, and a release) and asks a runtime to make that
 state real. The runtime may be Docker on a laptop or private VM, a set of
@@ -180,21 +180,27 @@ below 5 because the currently used `passlib` release probes bcrypt in a way
 that bcrypt 5 rejects. This is recorded in `control-plane/pyproject.toml`; it
 is a maintenance item, not a claim that the pin is ideal forever.
 
-### GitHub OAuth, GitHub Apps, and signed webhooks
+### GitHub OAuth, GitHub Apps, signed webhooks, and GitHub Packages
 
-These are separate integrations with separate credentials:
+These are separate integrations with separate credentials and responsibilities:
 
-1. **GitHub OAuth** authenticates a person into Rudder.
-2. **GitHub App** tokens enumerate approved installations/repositories and
-   clone private source with scoped repository access.
-3. **Webhook secret validation** verifies that an inbound push or pull-request
-   event came from GitHub.
+| Capability | Responsibility |
+| --- | --- |
+| **GitHub OAuth** | Authenticates a person into Rudder. The CLI uses the same human login through a short-lived browser handoff. |
+| **GitHub App** | Uses short-lived installation tokens to enumerate approved repositories/branches, read or check out exact source, and post PR environment comments. |
+| **Signed webhooks** | Verify push and pull-request event authenticity with the configured HMAC secret before queuing deployment or preview lifecycle work. |
+| **GitHub Packages** | Distributes the scoped `@sidhxntt/rudder` npm CLI package to operators. It does not store application deployment images. |
 
 Keeping them separate limits blast radius. A user-login OAuth credential
 should not become a broad deployment credential; an App private key should be
 mounted read-only or retrieved from secret management; unsigned webhooks must
 never queue releases. Browser handoff/authorization records are bounded and
 consumed atomically to avoid indefinite polling or token reuse.
+
+GitHub Packages is only the CLI distribution registry. Local application builds
+use the development container registry; the GCP reference sends immutable
+deployment images to Artifact Registry. See the
+[CLI installation guide](https://github.com/sidhxntt/rudder/blob/main/cli/node/README.md#install-from-github-packages).
 
 ### Kubernetes identity and authorization
 
@@ -357,7 +363,7 @@ cluster, node pools, Artifact Registry, build/log/backup storage, DNS-related
 identity, and least-privilege service accounts. A versioned, public-access-
 prevented GCS backend is used for Terraform state.
 
-Terraform owns the **foundation**, while Rudder owns customer/environment
+Terraform owns the **foundation**, while Rudder owns environment
 namespaces and workloads after attaching to the cluster. This prevents a
 runtime deployment from accidentally recreating a cluster or changing global
 cloud networking. It also makes `terraform plan` the reviewable record for
@@ -367,8 +373,11 @@ cloud changes.
 
 The GCP reference chooses a private-node regional GKE Standard cluster. System,
 platform, and optional workload pools separate provider/system duties,
-Rudder's own control-plane/ingress duties, and customer workloads. Autoscaling,
-auto-repair, and auto-upgrade reduce some node-operational burden.
+Rudder's own control-plane/ingress duties, and environment workloads. GKE
+node-pool autoscaling, auto-repair, and auto-upgrade can reduce some provider
+operations, but Rudder does not provision or control the cluster autoscaler.
+Separately, Rudder can reconcile workload-level HPAs for eligible Kubernetes
+applications.
 
 GKE has cost and quota consequences that are part of the design, not an
 afterthought. Regional pools consume capacity across zones: for example, a
@@ -520,8 +529,10 @@ mental model.
 - [[Overview|Product overview]]
 - [[Architecture|Architecture]]
 - [[Features|Features]]
+- [[Configuration|Configuration]]
+- [[GKE-Operations|GKE operations]]
+- [[Phase-4-Evidence|Phase 4 controlled-beta evidence]]
 - [[Multi-Cloud|GCP and multi-cloud architecture]]
-- [[Overview|Overview and configuration concepts]]
 - [[Home|Documentation index]]
 - [[Phase-4|Phase 4 GKE production runtime]]
 - [[Phase-9|Phase 9 CLI parity]]

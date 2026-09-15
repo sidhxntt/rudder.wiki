@@ -62,7 +62,7 @@ Rudder has two broad planes:
 | Plane | Responsibility | Must be portable? |
 |---|---|---|
 | Control plane | API, authentication, desired state, deployment records, scheduler/reconciler, audit trail | Yes; it should work against supported runtime targets. |
-| Workload plane | customer pods/containers, private networking, persistent volumes, public ingress | Yes at the Kubernetes contract level; its cloud backing differs. |
+| Workload plane | environment pods/containers, private networking, persistent volumes, public ingress | Yes at the Kubernetes contract level; its cloud backing differs. |
 | Shared platform services | ingress controller, DNS automation, certificates, secrets sync, database operator, monitoring integration | Mostly portable charts/manifests; cloud identities and load balancers differ. |
 | Cloud foundation | network, cluster, registry, object storage, IAM, quotas, billing accounts | No; managed through provider-specific infrastructure-as-code. |
 
@@ -124,7 +124,7 @@ That rule is cloud-independent.
 GCP is Rudder's implemented cloud reference. The intended production-shaped
 target is a regional GKE Standard cluster in **attach mode**: Terraform creates
 and owns the shared cloud foundation; Rudder attaches from `rudder-system` and
-creates tenant namespaces and workloads. It does not let a normal Rudder
+creates environment namespaces and workloads. It does not let a normal Rudder
 deployment create, resize, upgrade, or destroy the cluster itself.
 
 This repository records a controlled-beta foundation, not an assurance that a
@@ -133,7 +133,7 @@ workloads node pool is deliberately gated by regional aggregate CPU quota, the
 backup path has an explicit identity-and-restore gate, and local Kind remains
 the normal disposable acceptance environment. See
 [[Phase-4|Phase 4 narrative]] and the
-[[Architecture|architecture guide]].
+[[Phase-4-Evidence|controlled-beta evidence record]].
 
 ### GCP reference topology
 
@@ -146,10 +146,10 @@ Cloud load balancer created for ingress-nginx
 Regional private-node GKE Standard cluster
   ├─ system pool: GKE-managed components (not Rudder-tainted)
   ├─ platform pool: ingress/control-plane, tainted for platform workloads
-  └─ workloads pool: customer namespaces, quota-gated and disabled until safe
+  └─ workloads pool: environment workloads, quota-gated and disabled until safe
        │
        ├─ rudder-system: control plane and platform controllers
-       └─ environment namespaces: customer service graphs
+       └─ environment namespaces: service graphs
               Deployment / StatefulSet / Service / Ingress / NetworkPolicy
 ```
 
@@ -208,7 +208,7 @@ cost centres are usually:
 The reference intentionally surfaces an early GKE quota reality: a regional
 three-zone `e2-standard-2` node pool consumes six vCPUs, and GKE checks the
 project-wide `CPUS_ALL_REGIONS` quota. The system and platform pools can
-consume 12 vCPUs before customer workload capacity exists. The preflight script
+consume 12 vCPUs before dedicated environment workload capacity exists. The preflight script
 checks both credentials and quota before Terraform tries to create the gated
 workloads pool. This is a capacity safety mechanism, not a cost quote.
 

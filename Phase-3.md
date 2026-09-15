@@ -15,9 +15,9 @@ Kubernetes owns Pod scheduling and private service networking.
 The planned proof was a disposable Kind cluster and local registry bridge that
 could import a Compose repository, build an immutable image, render an isolated
 environment, make only the public app reachable, and retain the old public
-revision on candidate failure. The authoritative design is
-the Kubernetes runtime plan, supported by
-the Kubernetes runtime and operations design records.
+revision on candidate failure. The consolidated design is recorded here and in
+the [[Architecture|architecture guide]], supported by the Kubernetes
+runtime implementation and tests.
 
 ## Resource translation design
 
@@ -38,7 +38,7 @@ placement preferences, and a PodDisruptionBudget where appropriate. Runtime
 logs and pod resource metrics are collected through the Kubernetes API and
 presented through Rudder's logs/metrics surfaces.
 
-## Multi-tenant isolation model
+## Environment isolation model
 
 An environment namespace is not merely an organisational label. It is paired
 with a ResourceQuota, LimitRange, default-deny NetworkPolicy, controlled
@@ -48,9 +48,9 @@ explicit public service. A workload identity has no broad Kubernetes token
 privileges. The verifier includes guardrails and probes for cross-namespace
 network isolation and quota behaviour.
 
-This replaced the planned WireGuard mesh; the networking decision is summarized
-in the [[Architecture|architecture guide]].
-explains why: CoreDNS, ClusterIP, namespaces, and NetworkPolicy solve the same
+This replaced the planned WireGuard mesh. The
+[[Architecture|architecture guide]] explains why: CoreDNS, ClusterIP,
+namespaces, and NetworkPolicy solve the same
 problem on GKE/EKS/AKS with fewer peer/key/IP lifecycles to operate. The Phase 2
 Docker path remains a lab; cross-host private Docker networking is not claimed.
 
@@ -76,7 +76,7 @@ just source branch names.
 | Compose has public and private components | Compose import records roles; only an explicitly public app receives an ingress. |
 | Kubernetes readiness can be mistaken for product success | Deployment status, health/readiness, instance accounting, and route promotion are sequenced; a desired replica is not displayed healthy merely because it was requested. |
 | Partial API failures leave routes/resources inconsistent | Deploy compensation deletes candidate releases and restores/reconciles routes; tests exercise apply and cleanup paths. |
-| State deletion risks customer data | Stateful PVC deletion is structurally restricted; explicit lifecycle controls are required. |
+| State deletion risks workload data | Stateful PVC deletion is structurally restricted; explicit lifecycle controls are required. |
 | Local cluster differs from production | Kind validates translation and failure semantics; GKE validates registry identity, TLS, durable backup, IAM, and operations. |
 
 ## Local cloud/cost perspective

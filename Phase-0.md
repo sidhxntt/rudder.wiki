@@ -18,7 +18,7 @@ The plan was deliberately small:
 1. record the product requirements, constraints, non-goals, data model, and
    interfaces;
 2. document a local development environment;
-3. turn the Phase 1 open decisions into an ADR; and
+3. record the Phase 1 open decisions explicitly; and
 4. publish a phase order and a rule that a phase needs evidence, not a demo
    anecdote, before it is considered complete.
 
@@ -34,7 +34,7 @@ runtime executor observes or applies that state. This distinction is why later
 Docker agents and Kubernetes adapters can change without changing the product
 history presented to users.
 
-ADR 0001 accepted these early foundations:
+The consolidated baseline accepted these early foundations:
 
 | Decision | Why it mattered later |
 | --- | --- |
@@ -65,10 +65,11 @@ than silently weakening a production registry.
 
 ## Verification and handoff
 
-The baseline is verified by inspecting the linked PRD, local setup guide, ADR,
-and phase sequence. Its handoff criterion was simple: a Phase 1 implementer
-could explain what to build and how to start it without oral history. Later
-phases provide runtime evidence; Phase 0 does not claim it.
+The baseline is preserved in this phase narrative, the
+[[Overview|overview]], [[Architecture|architecture]], and
+[[Configuration|configuration guide]]. Its handoff criterion was simple:
+a Phase 1 implementer could explain what to build and how to start it without
+oral history. Later phases provide runtime evidence; Phase 0 does not claim it.
 
 ## Limitations retained intentionally
 

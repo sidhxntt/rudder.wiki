@@ -30,10 +30,11 @@ backend for the CLI, static sites, or cloud provider.
   making GCP concepts leak into projects and deployments.
 - **AI is advisory.** Rudder Advisor and Ask Rudder make recommendations or
   explain evidence; an operator remains responsible for mutation.
-- **Honest boundaries are part of the architecture.** Single-tenant learning
-  build, no autoscaling, no billing, no HA control plane, no global edge, and
-  no implemented AWS/Azure adapters are current facts—not omissions that this
-  documentation hides.
+- **Honest boundaries are part of the architecture.** Rudder is a single-tenant
+  learning build with Kubernetes workload-level HPA support, but no Docker or
+  cluster/node autoscaling, billing, HA control plane, global edge, or
+  implemented AWS/Azure adapters. Those are current facts—not omissions that
+  this documentation hides.
 
 ## Suggested reading paths
 
@@ -47,8 +48,9 @@ topic.
 
 Read the [[Technology-Stack|technology guide]],
 [[Multi-Cloud|multi-cloud guide]], the phase corresponding to the
-area being changed, and its associated ADR/runbook. Do not make a production
-claim solely from unit tests; follow the documented verification drill.
+area being changed, and the relevant [[Configuration|configuration]] or
+[[GKE-Operations|GKE operations]] guide. Do not make a production claim
+solely from unit tests; follow the documented verification drill.
 
 ### I want to reason about portability or tenancy
 
@@ -58,7 +60,9 @@ design map, not proof that those provider adapters exist.
 
 ## Current evidence boundary
 
-The repository contains extensive automated tests and documented checkpoints.
+The repository contains extensive automated tests and documented evidence
+records, including the
+[[Phase-4-Evidence|Phase 4 controlled-beta record]].
 Some cloud or live-cluster acceptance requires real credentials, a correctly
 provisioned cluster, DNS, and sufficient capacity. Such work must be verified
 in that target environment; a green fake-runtime test is valuable but not a

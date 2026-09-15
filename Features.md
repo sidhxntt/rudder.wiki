@@ -1,5 +1,9 @@
 # Features: the Rudder operator experience
 
+For the source-level ownership, execution boundary, safety behavior, and
+verification behind every feature group, read the
+[[Engineering-Implementation-Guide|Engineering implementation guide]].
+
 This page describes what a user sees and what component makes it work. It uses
 the labels **implemented**, **verified**, and **planned/mapped** defined in
 [[Overview|overview.md]].
@@ -93,6 +97,12 @@ for actions such as restart, scale, rollback, backup, and observability
 configuration. Operations are executed by the control plane/reconciler, not by
 a browser making privileged infrastructure calls.
 
+Eligible Kubernetes application workloads can persist autoscaling bounds and
+CPU/memory targets. Rudder reconciles those settings as a Kubernetes
+`HorizontalPodAutoscaler`; manual replica intent and HPA intent are mutually
+exclusive. Docker workloads and GKE cluster/node capacity are not autoscaled by
+Rudder.
+
 Persistent Docker volumes have a special rule: they are node-local and cannot
 be safely rescheduled to a new host as though their data moved with them. The
 Kubernetes model uses StatefulSets/PVCs and, on GKE, CloudNativePG for the
@@ -129,7 +139,8 @@ capability clearly.
 ## What these features are not
 
 Rudder is not currently a hosted multi-tenant Railway/Vercel replacement, a
-serverless functions platform, a billing system, an autoscaler, or a global
-edge/CDN. It is a self-hosted deployment control plane with a carefully scoped
-container and Kubernetes runtime. That honesty matters when planning a real
-production adoption.
+serverless functions platform, a billing system, a Docker or cluster/node
+autoscaler, or a global edge/CDN. Its autoscaling scope is an HPA for eligible
+Kubernetes application workloads. It is a self-hosted deployment control plane
+with a carefully scoped container and Kubernetes runtime. That honesty matters
+when planning a real production adoption.

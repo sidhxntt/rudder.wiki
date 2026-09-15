@@ -14,7 +14,7 @@ Volumes are pinned to a node in the Docker runtime. A volume-backed service cann
 
 Postgres, Redis, and MySQL templates produce database-kind services with generated credentials stored through the normal encrypted-variable path. Regeneration on redeploy is forbidden: dependent services would otherwise lose connectivity. Database-kind services are private by default and do not receive public routing.
 
-On the production Kubernetes path, Phase 4’s CloudNativePG contract supersedes a hand-built Postgres StatefulSet for durable customer data. PVC deletion is deliberately outside normal Rudder authority.
+On the production Kubernetes path, Phase 4’s CloudNativePG contract supersedes a hand-built Postgres StatefulSet for durable workload data. PVC deletion is deliberately outside normal Rudder authority.
 
 ### Logs, metrics, and rollback
 
@@ -32,7 +32,7 @@ Rollback re-promotes a prior healthy immutable Deployment by changing the servic
 | crash loops flood control plane | bounded log reads/rotation and visible loss accounting |
 | telemetry table grows forever | fixed retention tiers and compaction job |
 | old release route points at GC’d image | immutable release/tag discipline and readiness before routing |
-| stateful teardown could erase customer data | Kubernetes RBAC and explicit break-glass state deletion path |
+| stateful teardown could erase workload data | Kubernetes RBAC and explicit break-glass state deletion path |
 
 ## GCP/cost impact
 

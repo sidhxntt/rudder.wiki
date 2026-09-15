@@ -147,9 +147,10 @@ This documentation intentionally uses three labels:
   provider or product guarantee.
 
 Examples: the local Docker flow and the Kubernetes resource contract have
-implementation and tests; GKE has a Terraform landing-zone and controlled-beta
-checkpoint; AWS and Azure are provider mappings only. Consult each phase's
-`Verification` section for the exact strength of evidence.
+implementation and tests; GKE has a Terraform landing zone and a
+[[Phase-4-Evidence|controlled-beta evidence record]]; AWS and
+Azure are provider mappings only. Consult each phase's verification section
+for the exact strength of evidence.
 
 ## Why the work is split into phases
 
@@ -188,8 +189,9 @@ cloud capacity.
    implementation and portability context.
 4. Follow the [phase sequence](Home#phases-how-the-platform-was-built) from Phase 0 to Phase 9 for the
    chronological engineering story.
-5. Use the [[Technology-Stack|technology guide]] and the operational
-   runbooks when configuring a real environment.
+5. Use the [[Technology-Stack|technology guide]],
+   [[Configuration|configuration guide]], and
+   [[GKE-Operations|GKE operations guide]] when configuring a real environment.
 
 For the complete navigation map, use [[Home|index.md]]. The final
 perspective and current boundaries are collected in [[Conclusion|conclusion.md]].

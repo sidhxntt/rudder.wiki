@@ -64,9 +64,9 @@ GitHub webhooks use HMAC validation and initiate asynchronous deployments.
 ## Cloud and cost implications
 
 This phase was purposefully local. PostgreSQL, BuildKit, registry, Traefik, and
-customer containers share one host, so costs are small but failure domains are
+application containers share one host, so costs are small but failure domains are
 also shared. There is no HA, cloud load balancer, durable off-host backup, or
-tenant compute isolation. The practical cost lesson was architectural: exposing
+mutually untrusted workload isolation. The practical cost lesson was architectural: exposing
 no application host ports lets Traefik route two revisions during rollout,
 without buying a larger network product prematurely.
 
@@ -76,12 +76,12 @@ The recorded acceptance deployed both a Node and Python application, tested a
 failed Dockerfile without interrupting the old URL, stopped/recovered a live
 container, executed a CLI deployment, and used a real signed GitHub webhook.
 Two near-simultaneous deployment requests ended as one live and one superseded
-deployment. At the recorded checkpoint, control-plane tests were 255 passing,
+deployment. At the recorded acceptance, control-plane tests were 255 passing,
 agent tests 50 passing, and web/CLI builds passed.
 
 ## Boundaries and handoff
 
 The phase does not prove cross-host failover, runtime log retention, production
-TLS, persistent state safety, or a cloud tenant boundary. Its key handoff is
+TLS, persistent state safety, or a hardened cloud workload boundary. Its key handoff is
 the durable desired-state and health-gated-routing contract used by Phase 2 and
 the Kubernetes runtime.

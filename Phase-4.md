@@ -31,12 +31,12 @@ GitHub App push or Rudder UI
 
 The regional `rudder-gke` cluster in `asia-south1` has an untainted system pool
 and tainted platform pool (`rudder.pool=platform:NoSchedule`). Rudder platform
-and controlled-beta customer workloads use an explicit matching selector and
+and controlled-beta environment workloads use an explicit matching selector and
 toleration. Public exposure is limited to labelled public application ingress
 and the control plane; databases, Redis, worker, and backup broker endpoints
 remain private.
 
-### Security and tenant boundaries
+### Security and environment boundaries
 
 - Artifact Registry accepts immutable digests rather than mutable tags.
 - GKE Workload Identity replaces JSON keys and broad node identities.
@@ -54,9 +54,9 @@ remain private.
 
 PostgreSQL uses CloudNativePG rather than a plain StatefulSet in production.
 It supplies replication, WAL archiving, scheduled backup, full restore, and
-point-in-time recovery. Redis remains a cache-oriented StatefulSet. This saved
-an estimated $50–150/month relative to Cloud SQL in the recorded ADR, but
-transferred operations to Rudder: pinned operator upgrades, restore drills,
+point-in-time recovery. Redis remains a cache-oriented StatefulSet. Avoiding a
+managed Cloud SQL dependency reduced the expected service bill, but transferred
+operations to Rudder: pinned operator upgrades, restore drills,
 replication/lag monitoring, and strict prevention of accidental PVC deletion.
 
 Backup uses GCS and a dedicated identity. The broker needs a project-level
@@ -71,7 +71,7 @@ The biggest recorded GCP constraint was project-wide `CPUS_ALL_REGIONS`, which
 was 12 used of 12, even though regional CPU display could look larger. A
 three-zone e2-standard-2 workloads pool requires more capacity, so it was not
 silently created. The controlled-beta compromise is shared tainted platform
-compute, not dedicated tenant compute. A dedicated workload pool requires
+compute, not dedicated workload compute. A dedicated workload pool requires
 quota increase (at least 18 vCPUs; 24 recommended), Terraform enablement,
 workload-pool selection, and repeated placement/route/backup/isolation tests.
 
@@ -92,8 +92,9 @@ reduces provisioning scope but does not eliminate these operational costs.
 
 ## Recorded evidence
 
-The Phase 4 checkpoint records a real GitHub App deployment to an environment
-namespace, Cloud Build publication of an Artifact Registry digest, application/
+The [[Phase-4-Evidence|Phase 4 controlled-beta evidence record]]
+records a real GitHub App deployment to an environment namespace, Cloud Build
+publication of an Artifact Registry digest, application/
 Redis/Postgres readiness, HTTPS `200`, and rollback to stored immutable
 deployments without rebuild. Later drills recorded GCS backup, full restore,
 PITR, cross-namespace TCP denial, failed-candidate continuity, node drain,
@@ -102,7 +103,8 @@ metrics/alert checks, secret rotation, and DNS/certificate health.
 ## Limits and forward work
 
 This is a controlled-beta platform, not proof that every future workload type
-is safe. Repeat private-endpoint and policy audits as service types expand;
+is safe. Follow the [[GKE-Operations|GKE operations guide]], repeat
+private-endpoint and policy audits as service types expand;
 keep exercising restore rather than assuming backups work; configure alert
 notification channels; and create the dedicated workloads pool only after the
 authoritative quota gate passes. AWS and Azure mappings must preserve the

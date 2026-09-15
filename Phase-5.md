@@ -4,7 +4,7 @@
 
 ## Why this phase existed
 
-A project normally needs more than one copy of its service graph: production, a staging area, and temporary pull-request (PR) environments. Copying containers manually is unsafe because connections, databases, domains, and historical runtime objects can accidentally cross environments. Phase 5 made **Environment** a first-class, tenant-owned graph boundary.
+A project normally needs more than one copy of its service graph: production, a staging area, and temporary pull-request (PR) environments. Copying containers manually is unsafe because connections, databases, domains, and historical runtime objects can accidentally cross environments. Phase 5 made **Environment** a first-class, project-owned graph boundary.
 
 The plan was deliberately database-first: copy a declarative graph, make the copy internally consistent, then allow it to be deployed. It did not copy running processes or data. That makes a clone understandable, repeatable, and safe to delete.
 
@@ -20,7 +20,7 @@ System domains are recreated for the target. Compose imports receive a new Compo
 
 ### Isolation and deletion
 
-Kubernetes is the production isolation model (ADR 0004): an environment maps deterministically to a namespace. Namespace guardrails include default-deny networking, resource quota, and limit range. The old WireGuard subnet concept is intentionally deprecated and remains null. Docker remains a development/lab runtime, so it cannot claim the same network isolation.
+Kubernetes is the production isolation model described in the [[Architecture|architecture guide]]: an environment maps deterministically to a namespace. Namespace guardrails include default-deny networking, resource quota, and limit range. The old WireGuard subnet concept is intentionally deprecated and remains null. Docker remains a development/lab runtime, so it cannot claim the same network isolation.
 
 Destroy is ordered: remove runtime containers when relevant; wait for Kubernetes namespace deletion; then purge catalog rows and render routes. Namespace deletion is time-bounded and returns a retryable 503 instead of forgetting a DB row while PVCs, ingress, or finalizers are still alive. This prevents silent cost/resource leaks.
 

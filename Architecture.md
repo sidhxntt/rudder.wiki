@@ -104,8 +104,9 @@ services.
 
 ### Kubernetes path: Kind locally, GKE as the implemented cloud target
 
-**Implemented; local Kind verification and a GKE controlled-beta checkpoint
-are documented separately.** Each environment gets a namespace derived from
+**Implemented; local Kind verification and the
+[[Phase-4-Evidence|GKE controlled-beta evidence]] are
+documented separately.** Each environment gets a namespace derived from
 its immutable environment identifier. The adapter renders:
 
 | Rudder concept | Kubernetes representation |
@@ -174,12 +175,18 @@ observability configuration) rather than client-side `kubectl` actions. The
 reconciler dispatches them and records their result, making refreshes and
 retried requests safe to reason about.
 
+Eligible Kubernetes application workloads also support autoscaling intent. The
+runtime reconciles that intent as a `HorizontalPodAutoscaler`, leaving the HPA
+as the sole replica controller. This does not add Docker autoscaling, provision
+a GKE cluster/node autoscaler, or guarantee that the cluster has spare
+capacity.
+
 ## GCP production topology
 
 Terraform is the source of truth for the GCP foundation: VPC, private regional
 GKE Standard cluster, Artifact Registry, object storage for backups/remote
 state, service accounts, IAM, and DNS-related prerequisites. Rudder uses
-**attach mode**: it owns tenant namespaces and workloads but does not create,
+**attach mode**: it owns environment namespaces and workloads but does not create,
 upgrade, or delete the GKE cluster/node pools itself.
 
 Portable in-cluster components include ingress-nginx, cert-manager,
@@ -190,8 +197,10 @@ Workload Identity. The exact budget/capacity caveats belong in the Phase 4 and
 
 ## Deliberate boundaries
 
-Rudder does not presently promise teams/RBAC, billing, autoscaling,
-multi-region routing, an HA control plane, a serverless execution model, or
-hardened SaaS multitenancy. It also does not currently provision AWS or Azure.
-Those omissions are architecture boundaries, not hidden limitations. See
+Rudder does not presently promise teams/RBAC, billing, Docker or cluster/node
+autoscaling, multi-region routing, an HA control plane, a serverless execution
+model, or hardened SaaS multitenancy. Workload-level HPA reconciliation is
+implemented only for eligible Kubernetes applications. Rudder also does not
+currently provision AWS or Azure. Those boundaries are explicit rather than
+hidden limitations. See
 [[Conclusion|conclusion.md]] and [[Multi-Cloud|multi-cloud.md]].
