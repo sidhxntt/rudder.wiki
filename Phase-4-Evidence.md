@@ -60,6 +60,6 @@ vCPUs for one pool; it does not describe six GKE clusters.
 - Treat organization models, tenant billing, hostile-workload isolation,
   AWS/EKS, and Azure/AKS as future work.
 
-See [Phase 4](Phase-4), [GKE operations](GKE-Operations),
-and the [multi-cloud guide](Multi-Cloud) for architecture and operating
+See [Phase 4](https://github.com/sidhxntt/rudder/wiki/Phase-4), [GKE operations](https://github.com/sidhxntt/rudder/wiki/GKE-Operations),
+and the [multi-cloud guide](https://github.com/sidhxntt/rudder/wiki/Multi-Cloud) for architecture and operating
 context.

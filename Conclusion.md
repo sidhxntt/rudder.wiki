@@ -40,21 +40,21 @@ backend for the CLI, static sites, or cloud provider.
 
 ### I am new to Rudder
 
-Read [overview.md](Overview), [architecture.md](Architecture), and
-[features.md](Features), then use [index.md](Home) to pick a deeper
+Read [overview.md](https://github.com/sidhxntt/rudder/wiki/Overview), [architecture.md](https://github.com/sidhxntt/rudder/wiki/Architecture), and
+[features.md](https://github.com/sidhxntt/rudder/wiki/Features), then use [index.md](https://github.com/sidhxntt/rudder/wiki/Home) to pick a deeper
 topic.
 
 ### I need to operate or extend it
 
-Read the [technology guide](Technology-Stack),
-[multi-cloud guide](Multi-Cloud), the phase corresponding to the
-area being changed, and the relevant [configuration](Configuration) or
-[GKE operations](GKE-Operations) guide. Do not make a production claim
+Read the [technology guide](https://github.com/sidhxntt/rudder/wiki/Technology-Stack),
+[multi-cloud guide](https://github.com/sidhxntt/rudder/wiki/Multi-Cloud), the phase corresponding to the
+area being changed, and the relevant [configuration](https://github.com/sidhxntt/rudder/wiki/Configuration) or
+[GKE operations](https://github.com/sidhxntt/rudder/wiki/GKE-Operations) guide. Do not make a production claim
 solely from unit tests; follow the documented verification drill.
 
 ### I want to reason about portability or tenancy
 
-Read [multi-cloud.md](Multi-Cloud) together with the GCP Phase 4 material.
+Read [multi-cloud.md](https://github.com/sidhxntt/rudder/wiki/Multi-Cloud) together with the GCP Phase 4 material.
 It explains the common contract and where AWS/Azure diverge. Treat it as a
 design map, not proof that those provider adapters exist.
 
@@ -62,7 +62,7 @@ design map, not proof that those provider adapters exist.
 
 The repository contains extensive automated tests and documented evidence
 records, including the
-[Phase 4 controlled-beta record](Phase-4-Evidence).
+[Phase 4 controlled-beta record](https://github.com/sidhxntt/rudder/wiki/Phase-4-Evidence).
 Some cloud or live-cluster acceptance requires real credentials, a correctly
 provisioned cluster, DNS, and sufficient capacity. Such work must be verified
 in that target environment; a green fake-runtime test is valuable but not a

@@ -18,12 +18,12 @@ upgrade, or delete the cluster or its node pools.
 
 The recorded controlled-beta environment used one regional cluster and shared
 tainted platform capacity. Read the
-[Phase 4 evidence record](Phase-4-Evidence) before making a
+[Phase 4 evidence record](https://github.com/sidhxntt/rudder/wiki/Phase-4-Evidence) before making a
 production claim.
 
 ## Required operator inputs
 
-Start from [the configuration guide](Configuration). The GKE scripts fail
+Start from [the configuration guide](https://github.com/sidhxntt/rudder/wiki/Configuration). The GKE scripts fail
 early when required `RUDDER_*` inputs are missing. In addition to GCP project,
 region, cluster, registry, build, domain, and certificate values, bootstrap
 requires the runtime, backup, backup-broker, secret-sync, and cert-manager

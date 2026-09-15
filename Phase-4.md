@@ -15,7 +15,7 @@ monitoring, infrastructure as code, and operational drills.
 The design chose **attach mode**: Terraform provisions one shared regional
 cluster and Rudder consumes it, owning namespaces and workloads rather than
 creating/upgrading clusters or node pools. The attach-mode decision is
-explained in the [architecture guide](Architecture). This was faster and lower risk than self-service
+explained in the [architecture guide](https://github.com/sidhxntt/rudder/wiki/Architecture). This was faster and lower risk than self-service
 provisioning, while keeping an eventual EKS/AKS path viable.
 
 ## Architecture implemented
@@ -92,7 +92,7 @@ reduces provisioning scope but does not eliminate these operational costs.
 
 ## Recorded evidence
 
-The [Phase 4 controlled-beta evidence record](Phase-4-Evidence)
+The [Phase 4 controlled-beta evidence record](https://github.com/sidhxntt/rudder/wiki/Phase-4-Evidence)
 records a real GitHub App deployment to an environment namespace, Cloud Build
 publication of an Artifact Registry digest, application/
 Redis/Postgres readiness, HTTPS `200`, and rollback to stored immutable
@@ -103,7 +103,7 @@ metrics/alert checks, secret rotation, and DNS/certificate health.
 ## Limits and forward work
 
 This is a controlled-beta platform, not proof that every future workload type
-is safe. Follow the [GKE operations guide](GKE-Operations), repeat
+is safe. Follow the [GKE operations guide](https://github.com/sidhxntt/rudder/wiki/GKE-Operations), repeat
 private-endpoint and policy audits as service types expand;
 keep exercising restore rather than assuming backups work; configure alert
 notification channels; and create the dedicated workloads pool only after the

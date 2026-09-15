@@ -10,7 +10,7 @@ than handing both to a hosted PaaS.
 > **Reality check.** Rudder is currently a learning build and is deliberately
 > **single-tenant**. A project is isolated from other projects in the current
 > system, but it is not a hardened SaaS boundary for mutually untrusted
-> customers. The multi-cloud material in [multi-cloud.md](Multi-Cloud)
+> customers. The multi-cloud material in [multi-cloud.md](https://github.com/sidhxntt/rudder/wiki/Multi-Cloud)
 > describes a future provider-portability design, not an AWS or Azure release.
 
 ## The problem it addresses
@@ -131,9 +131,9 @@ web canvas / CLI / automation
 ```
 
 The detailed component and request-flow view is in
-[architecture.md](Architecture). The technology choices are in
-[tech-stack.md](Technology-Stack), and the phase-by-phase construction narrative
-continues in the [phase sequence](Home#phases-how-the-platform-was-built).
+[architecture.md](https://github.com/sidhxntt/rudder/wiki/Architecture). The technology choices are in
+[tech-stack.md](https://github.com/sidhxntt/rudder/wiki/Technology-Stack), and the phase-by-phase construction narrative
+continues in the [phase sequence](https://github.com/sidhxntt/rudder/wiki/Home#phases-how-the-platform-was-built).
 
 ## What is implemented, verified, and planned?
 
@@ -148,7 +148,7 @@ This documentation intentionally uses three labels:
 
 Examples: the local Docker flow and the Kubernetes resource contract have
 implementation and tests; GKE has a Terraform landing zone and a
-[controlled-beta evidence record](Phase-4-Evidence); AWS and
+[controlled-beta evidence record](https://github.com/sidhxntt/rudder/wiki/Phase-4-Evidence); AWS and
 Azure are provider mappings only. Consult each phase's verification section
 for the exact strength of evidence.
 
@@ -183,15 +183,15 @@ cloud capacity.
 
 ## How to read the documentation
 
-1. Start with this page and [architecture.md](Architecture).
-2. Read [features.md](Features) for the operator-facing product surface.
-3. Read [tech-stack.md](Technology-Stack) and [multi-cloud.md](Multi-Cloud) for
+1. Start with this page and [architecture.md](https://github.com/sidhxntt/rudder/wiki/Architecture).
+2. Read [features.md](https://github.com/sidhxntt/rudder/wiki/Features) for the operator-facing product surface.
+3. Read [tech-stack.md](https://github.com/sidhxntt/rudder/wiki/Technology-Stack) and [multi-cloud.md](https://github.com/sidhxntt/rudder/wiki/Multi-Cloud) for
    implementation and portability context.
-4. Follow the [phase sequence](Home#phases-how-the-platform-was-built) from Phase 0 to Phase 9 for the
+4. Follow the [phase sequence](https://github.com/sidhxntt/rudder/wiki/Home#phases-how-the-platform-was-built) from Phase 0 to Phase 9 for the
    chronological engineering story.
-5. Use the [technology guide](Technology-Stack),
-   [configuration guide](Configuration), and
-   [GKE operations guide](GKE-Operations) when configuring a real environment.
+5. Use the [technology guide](https://github.com/sidhxntt/rudder/wiki/Technology-Stack),
+   [configuration guide](https://github.com/sidhxntt/rudder/wiki/Configuration), and
+   [GKE operations guide](https://github.com/sidhxntt/rudder/wiki/GKE-Operations) when configuring a real environment.
 
-For the complete navigation map, use [index.md](Home). The final
-perspective and current boundaries are collected in [conclusion.md](Conclusion).
+For the complete navigation map, use [index.md](https://github.com/sidhxntt/rudder/wiki/Home). The final
+perspective and current boundaries are collected in [conclusion.md](https://github.com/sidhxntt/rudder/wiki/Conclusion).
