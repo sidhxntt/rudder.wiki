@@ -40,21 +40,21 @@ backend for the CLI, static sites, or cloud provider.
 
 ### I am new to Rudder
 
-Read [[Overview|overview.md]], [[Architecture|architecture.md]], and
-[[Features|features.md]], then use [[Home|index.md]] to pick a deeper
+Read [overview.md](Overview), [architecture.md](Architecture), and
+[features.md](Features), then use [index.md](Home) to pick a deeper
 topic.
 
 ### I need to operate or extend it
 
-Read the [[Technology-Stack|technology guide]],
-[[Multi-Cloud|multi-cloud guide]], the phase corresponding to the
-area being changed, and the relevant [[Configuration|configuration]] or
-[[GKE-Operations|GKE operations]] guide. Do not make a production claim
+Read the [technology guide](Technology-Stack),
+[multi-cloud guide](Multi-Cloud), the phase corresponding to the
+area being changed, and the relevant [configuration](Configuration) or
+[GKE operations](GKE-Operations) guide. Do not make a production claim
 solely from unit tests; follow the documented verification drill.
 
 ### I want to reason about portability or tenancy
 
-Read [[Multi-Cloud|multi-cloud.md]] together with the GCP Phase 4 material.
+Read [multi-cloud.md](Multi-Cloud) together with the GCP Phase 4 material.
 It explains the common contract and where AWS/Azure diverge. Treat it as a
 design map, not proof that those provider adapters exist.
 
@@ -62,7 +62,7 @@ design map, not proof that those provider adapters exist.
 
 The repository contains extensive automated tests and documented evidence
 records, including the
-[[Phase-4-Evidence|Phase 4 controlled-beta record]].
+[Phase 4 controlled-beta record](Phase-4-Evidence).
 Some cloud or live-cluster acceptance requires real credentials, a correctly
 provisioned cluster, DNS, and sufficient capacity. Such work must be verified
 in that target environment; a green fake-runtime test is valuable but not a

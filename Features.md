@@ -2,11 +2,11 @@
 
 For the source-level ownership, execution boundary, safety behavior, and
 verification behind every feature group, read the
-[[Engineering-Implementation-Guide|Engineering implementation guide]].
+[Engineering implementation guide](Engineering-Implementation-Guide).
 
 This page describes what a user sees and what component makes it work. It uses
 the labels **implemented**, **verified**, and **planned/mapped** defined in
-[[Overview|overview.md]].
+[overview.md](Overview).
 
 ## Railway-style workspace — implemented
 
@@ -77,7 +77,7 @@ given public routes.
 In Kubernetes, the graph becomes private services in one namespace with
 default-deny network policy. In the local Docker path, Traefik reaches only
 containers on the Rudder network. The exact runtime implementation is detailed
-in [[Architecture|architecture.md]].
+in [architecture.md](Architecture).
 
 ## Environments and pull-request previews — implemented
 

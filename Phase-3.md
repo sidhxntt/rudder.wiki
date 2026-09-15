@@ -16,7 +16,7 @@ The planned proof was a disposable Kind cluster and local registry bridge that
 could import a Compose repository, build an immutable image, render an isolated
 environment, make only the public app reachable, and retain the old public
 revision on candidate failure. The consolidated design is recorded here and in
-the [[Architecture|architecture guide]], supported by the Kubernetes
+the [architecture guide](Architecture), supported by the Kubernetes
 runtime implementation and tests.
 
 ## Resource translation design
@@ -49,7 +49,7 @@ privileges. The verifier includes guardrails and probes for cross-namespace
 network isolation and quota behaviour.
 
 This replaced the planned WireGuard mesh. The
-[[Architecture|architecture guide]] explains why: CoreDNS, ClusterIP,
+[architecture guide](Architecture) explains why: CoreDNS, ClusterIP,
 namespaces, and NetworkPolicy solve the same
 problem on GKE/EKS/AKS with fewer peer/key/IP lifecycles to operate. The Phase 2
 Docker path remains a lab; cross-host private Docker networking is not claimed.

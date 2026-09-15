@@ -8,7 +8,7 @@ networks, GitHub, and cloud services fail independently.
 This page consolidates the main engineering problem from every build phase.
 It explains the operator-facing failure first, then the underlying cause, the
 implemented treatment, the evidence, and the boundary that still remains. The
-detailed [[Phase-0|Phase 0–9 retrospectives]] remain authoritative.
+detailed [Phase 0–9 retrospectives](Phase-0) remain authoritative.
 
 ## A few useful words first
 
@@ -57,7 +57,7 @@ constraints, and local setup without oral history.
 ### Remaining boundary
 
 No deployment, availability, cloud security, or tenant isolation was proved.
-See [[Phase-0|Phase 0]].
+See [Phase 0](Phase-0).
 
 ## Phase 1: promoting a new release without breaking the healthy one
 
@@ -93,7 +93,7 @@ superseded result.
 ### Remaining boundary
 
 This proved one Docker host, not cross-host failover, production TLS, durable
-off-host backup, or hostile-workload isolation. See [[Phase-1|Phase 1]].
+off-host backup, or hostile-workload isolation. See [Phase 1](Phase-1).
 
 ## Phase 2: reconciling delayed information across Docker hosts
 
@@ -130,7 +130,7 @@ exercise the underlying contracts.
 
 The lab proved scheduler behavior, not uninterrupted public traffic: the Docker
 workers did not have a shared production ingress or private mesh. Kubernetes
-became the production networking path. See [[Phase-2|Phase 2]].
+became the production networking path. See [Phase 2](Phase-2).
 
 ## Phase 3: translating product intent into safe Kubernetes resources
 
@@ -167,7 +167,7 @@ Kind is the disposable contract harness; GKE supplies the cloud-specific proof.
 
 Automated manifests are not a substitute for a fresh live cross-namespace
 denial and quota-exhaustion drill on a healthy cluster. See
-[[Phase-3|Phase 3]].
+[Phase 3](Phase-3).
 
 ## Phase 4: reaching GKE without hiding identity, recovery, or cost limits
 
@@ -203,7 +203,7 @@ and the controlled beta used reviewed shared regional capacity.
 
 ### How it was verified
 
-The dated [[Phase-4-Evidence|controlled-beta evidence]]
+The dated [controlled-beta evidence](Phase-4-Evidence)
 records a real GitHub App deployment, Artifact Registry digest, application,
 Redis and PostgreSQL readiness, public HTTPS `200`, rollback without rebuild,
 broken-candidate route preservation, backup/restore/PITR, network denial, node
@@ -213,8 +213,8 @@ drain, metrics, secrets, DNS, and certificate checks.
 
 This is one regional GKE cluster, not six clusters. Six is the vCPU requirement
 of one proposed regional pool. The shared-pool beta is not hardened hosted
-multi-tenancy or unlimited production capacity. See [[Phase-4|Phase 4]]
-and [[GKE-Operations|GKE operations]].
+multi-tenancy or unlimited production capacity. See [Phase 4](Phase-4)
+and [GKE operations](GKE-Operations).
 
 ## Phase 5: making pull-request environments disposable without making them unsafe
 
@@ -251,7 +251,7 @@ Compose mappings, repeated PR events, cleanup, and namespace deletion errors.
 A real post-change acceptance still needs to open a PR, inspect its namespace,
 PVC and domain, then close it and prove every resource is gone. Preview data
 must come from migrations or fixtures, not cloned production storage. See
-[[Phase-5|Phase 5]].
+[Phase 5](Phase-5).
 
 ## Phase 6: operating stateful services and telemetry without lying about safety
 
@@ -289,7 +289,7 @@ route rollback.
 Live operational drills remain stronger evidence: preserve a database row
 through redeploy, refuse relocation after node loss, survive excessive logs,
 and restore an old release with zero build activity. See
-[[Phase-6|Phase 6]].
+[Phase 6](Phase-6).
 
 ## Phase 7: treating frontend output as an immutable release
 
@@ -325,7 +325,7 @@ filtering, permanent domains, promotion, and dashboard history.
 The strongest live proof remains two static releases: both permanent URLs must
 answer, the live alias must roll back without rebuilding, and fallback must
 appear only for actual SPAs. DNS propagation and certificate issuance remain
-external dependencies with cost. See [[Phase-7|Phase 7]].
+external dependencies with cost. See [Phase 7](Phase-7).
 
 ## Phase 8: using AI without giving probabilistic output deployment authority
 
@@ -361,7 +361,7 @@ keep model boundaries injectable and optional.
 
 Rudder does not claim perfect inference, autonomous remediation, or security
 scanning. Model output is advice, not incident truth. See
-[[Phase-8|Phase 8]].
+[Phase 8](Phase-8).
 
 ## Phase 9: giving the CLI parity without creating a second control plane
 
@@ -399,7 +399,7 @@ URL validation, graph ownership, authentication, and secret-safe behavior.
 Full browser-auth and live web-to-CLI parity remain environment-dependent
 acceptance exercises. Interactive credentials currently use a sensitive local
 config file; an OS credential store is a future hardening step. See
-[[Phase-9|Phase 9]].
+[Phase 9](Phase-9).
 
 ## GitHub has four separate jobs in Rudder
 
@@ -413,8 +413,8 @@ boundaries:
 | Signed webhooks | HMAC-verified push and pull-request events start deployment or preview lifecycle work, with idempotency and retry-safe handling. | Receiving an unsigned HTTP request is never enough to queue a release. |
 | GitHub Packages | Hosts the scoped `@sidhxntt/rudder` npm package used to install the CLI. | It is not Rudder's application-image registry; local builds use the development registry and the GCP reference uses Artifact Registry. |
 
-See [[Configuration|Configuration]] for credentials and callbacks, the
-[[Technology-Stack|technology stack]] for security rationale, and the
+See [Configuration](Configuration) for credentials and callbacks, the
+[technology stack](Technology-Stack) for security rationale, and the
 [CLI installation guide](https://github.com/sidhxntt/rudder/blob/main/cli/node/README.md) for GitHub Packages setup.
 
 ## Lessons that survived every phase

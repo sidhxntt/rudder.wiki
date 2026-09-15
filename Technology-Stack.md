@@ -13,9 +13,9 @@ separate from the execution engine is the central technical choice behind the
 stack.
 
 For an introduction to the product and its architecture, start with
-[[Overview|overview.md]] and [[Architecture|architecture.md]]. For the
+[overview.md](Overview) and [architecture.md](Architecture). For the
 chronological decisions that introduced each part, use
-[[Home|the documentation index]].
+[the documentation index](Home).
 
 > **Scope and accuracy note:** GCP/GKE is the implemented production reference
 > path. Docker Compose and Kind are supported development/runtime paths. The
@@ -89,7 +89,7 @@ timing values and discovering the mistake halfway through a deployment.
 Configuration is deliberately different by runtime. For example, the Docker
 and Kind paths can use a local registry and BuildKit address, while GKE
 requires Artifact Registry and rejects local backup credentials. The detailed
-inventory is described in [[Overview|overview.md]].
+inventory is described in [overview.md](Overview).
 
 ### Node.js, TypeScript, and the CLI
 
@@ -103,7 +103,7 @@ creating a second, unaudited mutation path around the control plane.
 states, selections, and cancellation behavior. Flags and `--json` output are
 kept alongside guided prompts so automation does not have to emulate a TTY.
 The CLI is therefore both an operator tool and a CI-friendly API client. See
-[[Phase-9|Phase 9]] for its parity goal.
+[Phase 9](Phase-9) for its parity goal.
 
 ### Next.js, React, React Query, and React Flow
 
@@ -526,13 +526,13 @@ mental model.
 
 ## Related documents
 
-- [[Overview|Product overview]]
-- [[Architecture|Architecture]]
-- [[Features|Features]]
-- [[Configuration|Configuration]]
-- [[GKE-Operations|GKE operations]]
-- [[Phase-4-Evidence|Phase 4 controlled-beta evidence]]
-- [[Multi-Cloud|GCP and multi-cloud architecture]]
-- [[Home|Documentation index]]
-- [[Phase-4|Phase 4 GKE production runtime]]
-- [[Phase-9|Phase 9 CLI parity]]
+- [Product overview](Overview)
+- [Architecture](Architecture)
+- [Features](Features)
+- [Configuration](Configuration)
+- [GKE operations](GKE-Operations)
+- [Phase 4 controlled-beta evidence](Phase-4-Evidence)
+- [GCP and multi-cloud architecture](Multi-Cloud)
+- [Documentation index](Home)
+- [Phase 4 GKE production runtime](Phase-4)
+- [Phase 9 CLI parity](Phase-9)

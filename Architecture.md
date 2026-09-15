@@ -1,7 +1,7 @@
 # Architecture: how Rudder turns intent into a release
 
 This document explains the system before relying on phase-specific details.
-For the project requirements and phase rationale, start with [[Overview|overview.md]]
+For the project requirements and phase rationale, start with [overview.md](Overview)
 and the detailed [phase narratives](Home#phases-how-the-platform-was-built).
 
 ## Design principles
@@ -105,7 +105,7 @@ services.
 ### Kubernetes path: Kind locally, GKE as the implemented cloud target
 
 **Implemented; local Kind verification and the
-[[Phase-4-Evidence|GKE controlled-beta evidence]] are
+[GKE controlled-beta evidence](Phase-4-Evidence) are
 documented separately.** Each environment gets a namespace derived from
 its immutable environment identifier. The adapter renders:
 
@@ -155,8 +155,8 @@ Rudder's Kubernetes design replaces a planned WireGuard mesh with native
 Services, CoreDNS, namespaces, and NetworkPolicy. Workloads are private by
 default; ingress is issued only for a declared public route. The GKE platform
 also uses Workload Identity, namespace-scoped RBAC, and separate control-plane
-and backup identities. See the [[Multi-Cloud|multi-cloud guide]] and
-[[Phase-3|Phase 3]] for the networking decision.
+and backup identities. See the [multi-cloud guide](Multi-Cloud) and
+[Phase 3](Phase-3) for the networking decision.
 
 This is isolation between Rudder environments, not a claim of sufficient
 isolation for arbitrary hostile multi-tenant workloads.
@@ -193,7 +193,7 @@ Portable in-cluster components include ingress-nginx, cert-manager,
 CloudNativePG, and the Rudder control plane. Provider-specific components stay
 at the edge: GCP load balancing, Artifact Registry, GCS, Cloud DNS, and
 Workload Identity. The exact budget/capacity caveats belong in the Phase 4 and
-[[Multi-Cloud|multi-cloud guide]] documents.
+[multi-cloud guide](Multi-Cloud) documents.
 
 ## Deliberate boundaries
 
@@ -203,4 +203,4 @@ model, or hardened SaaS multitenancy. Workload-level HPA reconciliation is
 implemented only for eligible Kubernetes applications. Rudder also does not
 currently provision AWS or Azure. Those boundaries are explicit rather than
 hidden limitations. See
-[[Conclusion|conclusion.md]] and [[Multi-Cloud|multi-cloud.md]].
+[conclusion.md](Conclusion) and [multi-cloud.md](Multi-Cloud).

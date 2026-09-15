@@ -13,8 +13,8 @@ It deliberately separates three things that can otherwise sound the same:
 3. **Target design** — how the same product concepts would map to AWS and
    Azure. Those clouds are *not implemented or provisioned by Rudder today*.
 
-Read [[Overview|overview.md]] first for the product story and
-[[Architecture|architecture.md]] for the control-plane/runtime model.
+Read [overview.md](Overview) first for the product story and
+[architecture.md](Architecture) for the control-plane/runtime model.
 
 ## 1. The problem in plain language
 
@@ -132,8 +132,8 @@ fully enabled multi-tenant commercial service is running. In particular, the
 workloads node pool is deliberately gated by regional aggregate CPU quota, the
 backup path has an explicit identity-and-restore gate, and local Kind remains
 the normal disposable acceptance environment. See
-[[Phase-4|Phase 4 narrative]] and the
-[[Phase-4-Evidence|controlled-beta evidence record]].
+[Phase 4 narrative](Phase-4) and the
+[controlled-beta evidence record](Phase-4-Evidence).
 
 ### GCP reference topology
 

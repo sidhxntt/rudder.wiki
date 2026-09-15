@@ -23,7 +23,7 @@ The plan was deliberately small:
    anecdote, before it is considered complete.
 
 The source baseline, requirements, environment setup, and initial architecture
-decisions are consolidated in this retrospective and the [[Overview|project overview]].
+decisions are consolidated in this retrospective and the [project overview](Overview).
 
 ## Design established
 
@@ -66,8 +66,8 @@ than silently weakening a production registry.
 ## Verification and handoff
 
 The baseline is preserved in this phase narrative, the
-[[Overview|overview]], [[Architecture|architecture]], and
-[[Configuration|configuration guide]]. Its handoff criterion was simple:
+[overview](Overview), [architecture](Architecture), and
+[configuration guide](Configuration). Its handoff criterion was simple:
 a Phase 1 implementer could explain what to build and how to start it without
 oral history. Later phases provide runtime evidence; Phase 0 does not claim it.
 

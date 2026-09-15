@@ -104,7 +104,7 @@ The platform bootstrap script also requires operator inputs such as
 the immutable control-plane image digest, and the Secret Manager container.
 Those inputs are validated at the start of
 [`infra/gcp/scripts/bootstrap-platform.sh`](https://github.com/sidhxntt/rudder/blob/main/infra/gcp/scripts/bootstrap-platform.sh).
-Follow [[GKE-Operations|GKE operations]] rather than trying to infer the
+Follow [GKE operations](GKE-Operations) rather than trying to infer the
 production sequence from individual manifests.
 
 ## Backups

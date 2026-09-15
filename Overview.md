@@ -10,7 +10,7 @@ than handing both to a hosted PaaS.
 > **Reality check.** Rudder is currently a learning build and is deliberately
 > **single-tenant**. A project is isolated from other projects in the current
 > system, but it is not a hardened SaaS boundary for mutually untrusted
-> customers. The multi-cloud material in [[Multi-Cloud|multi-cloud.md]]
+> customers. The multi-cloud material in [multi-cloud.md](Multi-Cloud)
 > describes a future provider-portability design, not an AWS or Azure release.
 
 ## The problem it addresses
@@ -131,8 +131,8 @@ web canvas / CLI / automation
 ```
 
 The detailed component and request-flow view is in
-[[Architecture|architecture.md]]. The technology choices are in
-[[Technology-Stack|tech-stack.md]], and the phase-by-phase construction narrative
+[architecture.md](Architecture). The technology choices are in
+[tech-stack.md](Technology-Stack), and the phase-by-phase construction narrative
 continues in the [phase sequence](Home#phases-how-the-platform-was-built).
 
 ## What is implemented, verified, and planned?
@@ -148,7 +148,7 @@ This documentation intentionally uses three labels:
 
 Examples: the local Docker flow and the Kubernetes resource contract have
 implementation and tests; GKE has a Terraform landing zone and a
-[[Phase-4-Evidence|controlled-beta evidence record]]; AWS and
+[controlled-beta evidence record](Phase-4-Evidence); AWS and
 Azure are provider mappings only. Consult each phase's verification section
 for the exact strength of evidence.
 
@@ -183,15 +183,15 @@ cloud capacity.
 
 ## How to read the documentation
 
-1. Start with this page and [[Architecture|architecture.md]].
-2. Read [[Features|features.md]] for the operator-facing product surface.
-3. Read [[Technology-Stack|tech-stack.md]] and [[Multi-Cloud|multi-cloud.md]] for
+1. Start with this page and [architecture.md](Architecture).
+2. Read [features.md](Features) for the operator-facing product surface.
+3. Read [tech-stack.md](Technology-Stack) and [multi-cloud.md](Multi-Cloud) for
    implementation and portability context.
 4. Follow the [phase sequence](Home#phases-how-the-platform-was-built) from Phase 0 to Phase 9 for the
    chronological engineering story.
-5. Use the [[Technology-Stack|technology guide]],
-   [[Configuration|configuration guide]], and
-   [[GKE-Operations|GKE operations guide]] when configuring a real environment.
+5. Use the [technology guide](Technology-Stack),
+   [configuration guide](Configuration), and
+   [GKE operations guide](GKE-Operations) when configuring a real environment.
 
-For the complete navigation map, use [[Home|index.md]]. The final
-perspective and current boundaries are collected in [[Conclusion|conclusion.md]].
+For the complete navigation map, use [index.md](Home). The final
+perspective and current boundaries are collected in [conclusion.md](Conclusion).
